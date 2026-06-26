@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #ffdd00;
+  --color-secondary: #d4f717;
+  --color-bg-brand: #f1f1f1;
+  --color-dark-surface: #43464d;
+  --font-sans: var(--font-lato), sans-serif;
+  --font-display: var(--font-google-sans), sans-serif;
+  
+  --shadow-premium: 0 4px 20px -2px rgba(67, 70, 77, 0.05), 0 2px 6px -1px rgba(67, 70, 77, 0.02);
+  --shadow-button-inner: inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+}
+
+:root {
+  --background: #f1f1f1;
+  --foreground: #43464d;
+}
+
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-lato), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom button glossy/gel/shine effects matching the reference capsule (solid background colors only) */
+.button-glossy-primary {
+  background: #f15b2a !important;
+  border: 1px solid #bc3306 !important;
+  box-shadow: 
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.45), /* Top highlight border */
+    inset 0 12px 14px -4px rgba(255, 255, 255, 0.25), /* Gloss top half */
+    inset 0 -12px 14px -4px rgba(0, 0, 0, 0.15), /* Shade bottom half */
+    0 8px 20px 0 rgba(225, 71, 22, 0.3); /* Outer drop shadow */
+}
+
+.button-glossy-primary:hover {
+  background: #ff6c3c !important;
+  box-shadow: 
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.55),
+    inset 0 12px 14px -4px rgba(255, 255, 255, 0.35),
+    inset 0 -12px 14px -4px rgba(0, 0, 0, 0.2),
+    0 10px 24px 0 rgba(225, 71, 22, 0.4);
+}
+
+.button-glossy-primary:active {
+  background: #d53d0e !important;
+  box-shadow: 
+    inset 0 2px 4px 0 rgba(0, 0, 0, 0.2),
+    0 2px 4px 0 rgba(225, 71, 22, 0.15);
+}
+
+.button-glossy-dark {
+  background: #1a1a1a !important;
+  border: 1px solid #000000 !important;
+  box-shadow: 
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.25),
+    inset 0 12px 14px -4px rgba(255, 255, 255, 0.15),
+    inset 0 -12px 14px -4px rgba(0, 0, 0, 0.25),
+    0 8px 20px 0 rgba(0, 0, 0, 0.15);
+}
+
+.button-glossy-dark:hover {
+  background: #2b2c30 !important;
+  box-shadow: 
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.3),
+    inset 0 12px 14px -4px rgba(255, 255, 255, 0.2),
+    inset 0 -12px 14px -4px rgba(0, 0, 0, 0.3),
+    0 10px 24px 0 rgba(0, 0, 0, 0.2);
+}
+
+.button-glossy-dark:active {
+  background: #0d0d0d !important;
+  box-shadow: 
+    inset 0 2px 4px 0 rgba(0, 0, 0, 0.3),
+    0 2px 4px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* Primary CTA — glossy lime "gel" capsule built on the brand dot color (#d4f717).
+   Depth comes from layered inset highlights/shades, not a flat color gradient. */
+.button-glossy-lime {
+  background: #d4f717 !important;
+  border: 1px solid #a6c40a !important;
+  color: #1a1a1a !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.65),      /* top edge sheen */
+    inset 0 11px 14px -6px rgba(255, 255, 255, 0.55), /* upper gloss */
+    inset 0 -12px 16px -6px rgba(86, 105, 0, 0.28),  /* lower shade */
+    0 8px 22px 0 rgba(176, 209, 18, 0.38);           /* outer glow */
+}
+
+.button-glossy-lime:hover {
+  background: #def03a !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.75),
+    inset 0 11px 14px -6px rgba(255, 255, 255, 0.6),
+    inset 0 -12px 16px -6px rgba(86, 105, 0, 0.3),
+    0 10px 26px 0 rgba(176, 209, 18, 0.48);
+}
+
+.button-glossy-lime:active {
+  background: #c2e30c !important;
+  box-shadow:
+    inset 0 2px 5px 0 rgba(86, 105, 0, 0.3),
+    0 2px 6px 0 rgba(176, 209, 18, 0.2);
+}
+
+/* Soft sheen sweep for the gel buttons */
+.button-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 45%);
+  pointer-events: none;
+}
+
+/* Continuous brand marquee — two identical halves, shift by exactly one half */
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.animate-marquee {
+  animation: marquee 48s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Soft alpha fade on the marquee edges (transparency mask, not a colour fill) */
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee { animation: none; }
+}
+
+/* Smooth custom transitions */
+.transition-custom {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
