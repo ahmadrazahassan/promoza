@@ -7,6 +7,7 @@ import Header from "@/components/Header";
 import HeaderBar from "@/components/HeaderBar";
 import Footer from "@/components/Footer";
 import { ToastProvider } from "@/components/ui/toast";
+import { Analytics } from "@vercel/analytics/react";
 
 const lato = Lato({
   subsets: ["latin"],
@@ -78,6 +79,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
+          <Analytics />
         </ToastProvider>
       </body>
     </html>
