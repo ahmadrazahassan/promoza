@@ -61,6 +61,11 @@ export const metadata: Metadata = {
     title: "Promoza | Verified Coupons & Promo Codes for AI & Dev Tools",
     description: "Get 100% verified coupons, promo codes, and discount links for popular developer tools and AI platforms.",
   },
+  verification: {
+    other: {
+      "impact-site-verification": "bd5676ff-77f0-4d81-be70-53d11e7cecb1",
+    },
+  },
 };
 
 export default function RootLayout({
